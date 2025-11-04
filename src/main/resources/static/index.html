@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Spring Boot Clock</title>
+        <style>
+            /* Google Font Import */
+            @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&display=swap");
+
+            html {
+                font-size: 62.5%; /* 10px base for easy rem calculation */
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                background-color: #282c34;
+                font-family: "Oswald", sans-serif;
+                color: #61dafb;
+                font-weight: 300;
+                font-size: 3rem;
+                user-select: none;
+            }
+            #clock {
+                background: #20232a;
+                padding: 2rem 4rem;
+                border-radius: 1rem;
+                box-shadow: 0 0 20px rgba(97, 218, 251, 0.6);
+                letter-spacing: 0.3rem;
+                max-width: 20rem;
+                text-align: center;
+            }
+            @media (max-width: 700px) {
+                body {
+                    font-size: 2.2rem;
+                }
+                #clock {
+                    padding: 1.5rem 3rem;
+                    max-width: 18rem;
+                    letter-spacing: 0.2rem;
+                }
+            }
+            @media (max-width: 300px) {
+                body {
+                    font-size: 1.8rem;
+                }
+                #clock {
+                    padding: 1rem 2rem;
+                }
+            }
+        </style>
+        <script>
+            setInterval(() => {
+                fetch("/current-time")
+                    .then((response) => response.text())
+                    .then((time) => {
+                        document.getElementById("clock").innerText = time;
+                    });
+            }, 1000);
+        </script>
+    </head>
+    <body>
+        <div id="clock">Loading...</div>
+    </body>
+</html>
